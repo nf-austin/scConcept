@@ -1,0 +1,10 @@
+name: scconcept_embed
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      # Keep in step with SCCONCEPT_VERSION in modules/embed/Dockerfile.
+      # Pulls torch==2.9 (CUDA-enabled wheel on linux/amd64). flash-attn is image-only.
+      - sc-concept==0.2.5

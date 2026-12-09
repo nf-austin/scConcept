@@ -1,0 +1,16 @@
+# Files surfaced in the Seqera Platform "Reports" tab after a run.
+reports:
+  summary.html:
+    display: "Label transfer summary -- one row per query sample"
+  summary.tsv:
+    display: "Label transfer summary (TSV)"
+  "*_report.pdf":
+    display: "Per-sample label transfer report (spatial map, confidence, joint UMAP, confusion matrix)"
+  "*_metrics.json":
+    display: "Per-sample accuracy / F1 against truth labels"
+  "*_predictions.csv":
+    display: "Per-cell predicted labels and confidence"
+  "pipeline_info/execution_report.html":
+    display: "Nextflow execution report (resources, timings, task status)"
+  "pipeline_info/execution_timeline.html":
+    display: "Nextflow execution timeline"

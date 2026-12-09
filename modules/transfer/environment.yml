@@ -1,0 +1,14 @@
+name: scconcept_transfer
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - anndata>=0.11
+  - pandas
+  - numpy
+  - scipy
+  - scikit-learn
+  - pip
+  - pip:
+      # The linear probe is fitted with torch; same pin as sc-concept so -profile conda matches the image.
+      - torch==2.9

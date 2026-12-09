@@ -1,0 +1,5 @@
+sample,h5ad,modality,gene_id_column,counts_layer,truth_obs
+xenium_slide1,/data/spatial/xenium_slide1.h5ad,xenium,gene_ids,,
+xenium_slide2,/data/spatial/xenium_slide2.h5ad,xenium,gene_ids,,
+cosmx_fov_set1,/data/spatial/cosmx_set1.h5ad,cosmx,,counts,
+cosmx_annotated,/data/spatial/cosmx_annotated.h5ad,cosmx,,counts,cell_type
