@@ -102,17 +102,27 @@ def main():
     keep_gene = (~probe_mask) & gene_ids.notna().to_numpy()
     in_vocab = keep_gene & gene_ids.isin(vocab_ids).to_numpy()
 
+    # The check is on the share of COUNTS on vocabulary genes, not the share of genes: a correct
+    # whole-transcriptome dataset has thousands of unmapped lncRNAs/pseudogenes (PBMC3k maps only
+    # ~54 % of its genes) that carry few reads, while a wrong species or ID column leaves almost
+    # nothing mapped by either measure.
     n_real = int((~probe_mask).sum())
+    gene_counts = np.asarray(X.sum(axis=0)).ravel()
+    real_counts = float(gene_counts[~probe_mask].sum())
     mapping_rate = float(in_vocab.sum() / n_real) if n_real else 0.0
+    count_rate = float(gene_counts[in_vocab].sum() / real_counts) if real_counts > 0 else 0.0
     qc.update({"gene_id_source": source, "n_genes_mapped": int(in_vocab.sum()),
-               "gene_mapping_rate": round(mapping_rate, 4)})
-    log(tag, f"gene IDs from {source}: {in_vocab.sum()}/{n_real} genes ({mapping_rate:.1%}) are in the model vocabulary")
-    if mapping_rate < args.min_gene_mapping:
-        unmapped = var_names[(~probe_mask) & ~in_vocab][:10]
+               "gene_mapping_rate": round(mapping_rate, 4), "count_mapping_rate": round(count_rate, 4)})
+    log(tag, f"gene IDs from {source}: {in_vocab.sum()}/{n_real} genes ({mapping_rate:.1%}), carrying "
+             f"{count_rate:.1%} of counts, are in the model vocabulary")
+    if count_rate < args.min_gene_mapping:
+        unmapped_idx = np.flatnonzero((~probe_mask) & ~in_vocab)
+        top = unmapped_idx[np.argsort(-gene_counts[unmapped_idx], kind="stable")][:10]
         raise SystemExit(
-            f"Only {mapping_rate:.1%} of genes map to the model vocabulary (min_gene_mapping="
-            f"{args.min_gene_mapping}). Unmapped examples: {', '.join(unmapped)}. Usual causes: wrong "
-            f"--species, gene IDs in a var column that gene_id_column should name, or a symbol/ID mix-up."
+            f"Only {count_rate:.1%} of counts fall on genes in the model vocabulary (min_gene_mapping="
+            f"{args.min_gene_mapping}; {mapping_rate:.1%} of genes map). Most-expressed unmapped genes: "
+            f"{', '.join(var_names[top])}. Usual causes: wrong --species, gene IDs in a var column that "
+            f"gene_id_column should name, or a symbol/ID mix-up."
         )
 
     # Two input genes resolving to one ID (synonyms, versioned duplicates): keep the first.

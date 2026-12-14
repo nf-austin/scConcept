@@ -180,8 +180,8 @@
           "minimum": 0,
           "maximum": 1,
           "fa_icon": "fas fa-percent",
-          "description": "Fail a dataset whose genes map to the model vocabulary below this fraction.",
-          "help_text": "A near-total miss usually means the wrong --species or gene IDs sitting in a var column that gene_id_column should name."
+          "description": "Fail a dataset whose counts fall on model-vocabulary genes below this fraction.",
+          "help_text": "Measured on counts, not genes: whole-transcriptome data has many unmapped lncRNAs/pseudogenes that carry few reads. A near-total miss usually means the wrong --species or gene IDs sitting in a var column that gene_id_column should name."
         },
         "control_probe_regex": {
           "type": "string",

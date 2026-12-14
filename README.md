@@ -91,7 +91,9 @@ See `assets/samplesheet_example.csv`.
   - Xenium h5ads usually carry Ensembl IDs in `var['gene_ids']`: pass that column.
   - CosMx usually has only symbols, which are mapped through the model's vocabulary
     (case-insensitive).
-  - A dataset below `--min_gene_mapping` (80 %) fails with example unmapped genes. The usual causes
+  - A dataset with under `--min_gene_mapping` (80 %) of its counts on genes the model knows fails,
+    listing its most-expressed unmapped genes. The share is of counts, not genes: a
+    whole-transcriptome dataset has many unmapped lncRNAs and pseudogenes with few reads. The usual causes
     are a wrong `--species`, or IDs sitting in a column you did not name.
 - **Control probes** (Xenium `NegControlProbe_*`, `BLANK_*`, `UnassignedCodeword_*`; CosMx
   `NegPrb*`, `FalseCode*`, `SystemControl*`) are removed by `--control_probe_regex`.
@@ -126,7 +128,7 @@ See `assets/samplesheet_example.csv`.
 | `--flash_attention` | `auto` | `auto` \| `true` \| `false` (see [GPU](#gpu)). |
 | `--panel_mode` | `full` | `full` (authors' setup) or `matched` (opt-in). |
 | `--min_panel_genes` | `50` | Fail a query with fewer usable genes. |
-| `--min_gene_mapping` | `0.8` | Fail a dataset whose genes map to the vocabulary below this fraction. |
+| `--min_gene_mapping` | `0.8` | Fail a dataset with less than this fraction of its counts on vocabulary genes. |
 | `--control_probe_regex` | _(Xenium + CosMx probes)_ | Gene names to remove. |
 | `--min_counts` | `10` | Cells below this are `Unassigned`. |
 | `--min_genes` | `5` | Cells below this are `Unassigned`. |

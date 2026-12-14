@@ -175,7 +175,7 @@ def page_qc(pdf, run, title):
         ("mean confidence", f"{run['mean_confidence']:.3f}" if run.get("mean_confidence") is not None else "-"),
         ("gene IDs from", qc.get("gene_id_source")),
         ("control probes removed", qc.get("n_control_probes_removed")),
-        ("genes mapped to model vocabulary", f"{qc.get('n_genes_mapped')} ({qc.get('gene_mapping_rate', 0):.1%})"),
+        ("genes mapped to model vocabulary", f"{qc.get('n_genes_mapped')} ({qc.get('gene_mapping_rate', 0):.1%} of genes, {qc.get('count_mapping_rate', 0):.1%} of counts)"),
         ("median counts / genes per cell", f"{qc.get('median_counts')} / {qc.get('median_genes')}"),
         ("panel mode", panel.get("panel_mode")),
         ("query genes / reference genes / shared", f"{panel.get('n_query_genes')} / {panel.get('n_reference_genes')} / {panel.get('n_shared_genes')}"),

@@ -25,6 +25,7 @@ def row(run: dict) -> dict:
         "embedded_genes": panel.get("n_panel_genes"),
         "panel_mode": panel.get("panel_mode"),
         "gene_mapping_rate": qc.get("gene_mapping_rate"),
+        "count_mapping_rate": qc.get("count_mapping_rate"),
         "control_probes_removed": qc.get("n_control_probes_removed"),
         "accuracy": round(metrics["accuracy"], 3) if metrics.get("accuracy") is not None else None,
         "f1_macro": round(metrics["f1_macro"], 3) if metrics.get("f1_macro") is not None else None,
@@ -48,7 +49,7 @@ def main():
         ("cells used (after label filters and caps)", ref.get("n_cells_out")),
         ("labels used", len(ref.get("label_counts") or {})),
         ("labels dropped as too rare", ", ".join(ref.get("labels_dropped_rare") or {}) or "none"),
-        ("genes in model vocabulary", f"{ref.get('n_genes_mapped')} ({ref.get('gene_mapping_rate', 0):.1%})"),
+        ("genes in model vocabulary", f"{ref.get('n_genes_mapped')} ({ref.get('gene_mapping_rate', 0):.1%} of genes, {ref.get('count_mapping_rate', 0):.1%} of counts)"),
     ]
     ref_html = "".join(f"<tr><th>{html.escape(str(k))}</th><td>{html.escape(str(v))}</td></tr>" for k, v in ref_items)
 
