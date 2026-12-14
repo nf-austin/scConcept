@@ -126,7 +126,7 @@ def page_joint_umap(pdf, adata, ref, colors, title, rng):
     for name, color in (("reference", "#bbbbbb"), ("query", "#c44e52")):
         m = (obs["dataset"] == name).to_numpy()
         axes[0].scatter(um[m, 0], um[m, 1], s=size, c=color, label=name, linewidths=0, rasterized=True)
-    axes[0].legend(markerscale=8)
+    axes[0].legend(markerscale=max(1.0, 3 / np.sqrt(size)))  # legend dots ~3 pt wide whatever the point size
     axes[0].set_title("Reference vs query (mixing)")
     labels = obs["label"].to_numpy()
     axes[1].scatter(um[:, 0], um[:, 1], s=size, c=[colors.get(l, "k") for l in labels], linewidths=0, rasterized=True)
