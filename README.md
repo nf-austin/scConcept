@@ -139,8 +139,8 @@ See `assets/samplesheet_example.csv`.
 | `--save_embeddings` | `true` | Store `X_scConcept` in each labelled h5ad. |
 | `--xenium_groups_csv` | `true` | Write a Xenium Explorer cell-groups CSV for `modality=xenium` samples. |
 | `--use_gpu` | `false` | Embed on GPU with the `-cuda` image. |
-| `--scconcept_container` | `ghcr.io/nf-austin/scconcept:1.0.0` | CPU image. |
-| `--scconcept_container_gpu` | `ghcr.io/nf-austin/scconcept:1.0.0-cuda` | GPU image (flash-attn). |
+| `--scconcept_container` | `ghcr.io/nf-austin/scconcept:1.0.1` | CPU image. |
+| `--scconcept_container_gpu` | `ghcr.io/nf-austin/scconcept:1.0.1-cuda` | GPU image (flash-attn). |
 | `--scconcept_container_any` | _(auto)_ | Pin one image for everything. |
 | `--gpu_cluster_options` | `--gres=gpu:1` | sbatch options requesting a GPU on SLURM. |
 | `--slurm_queue` / `--slurm_account` / `--cluster_options` | _(none)_ | SLURM settings for `-profile slurm`. |

@@ -262,14 +262,14 @@
       "properties": {
         "scconcept_container": {
           "type": "string",
-          "default": "ghcr.io/nf-austin/scconcept:1.0.0",
+          "default": "ghcr.io/nf-austin/scconcept:1.0.1",
           "fa_icon": "fas fa-box",
           "description": "CPU image (multi-arch).",
           "hidden": true
         },
         "scconcept_container_gpu": {
           "type": "string",
-          "default": "ghcr.io/nf-austin/scconcept:1.0.0-cuda",
+          "default": "ghcr.io/nf-austin/scconcept:1.0.1-cuda",
           "fa_icon": "fas fa-box",
           "description": "GPU image with flash-attn (linux/amd64), used with --use_gpu.",
           "hidden": true
