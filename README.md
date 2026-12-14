@@ -232,8 +232,8 @@ Built from `modules/embed/Dockerfile` by `.github/workflows/docker.yml`:
 Both are `python:3.12-slim` plus `sc-concept==0.2.5`. Its `torch==2.9` wheel bundles the CUDA
 runtime on amd64, so no CUDA base image is needed.
 
-The `-cuda` build is manual-only (`workflow_dispatch`) until a GPU run has been verified. After
-that, set `CUDA_ON_PUSH: 'true'` in the workflow. The GHCR packages must be public for
+Both variants build on every push to `main` and on `v*` tags. The `-cuda` image has been checked
+on an RTX 6000 Ada: flash attention on, and labels identical to a run without it. The GHCR packages must be public for
 `nextflow run` to pull them without credentials.
 
 ## Testing

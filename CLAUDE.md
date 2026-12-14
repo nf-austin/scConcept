@@ -93,5 +93,3 @@ change.
 
 - Confirm that the Xenium Explorer cell-groups CSV columns (`cell_id,group`) are what the current
   Explorer version imports.
-- The `-cuda` image build is manual-only until a GPU run is verified, then set `CUDA_ON_PUSH: 'true'`
-  in `.github/workflows/docker.yml`.
