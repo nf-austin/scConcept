@@ -121,14 +121,15 @@ def page_joint_umap(pdf, adata, ref, colors, title, rng):
     sc.tl.umap(joint)
     um = joint.obsm["X_umap"]
 
+    size = min(8.0, max(0.5, 20000 / max(len(obs), 1)))  # visible on small runs, not a blob on big ones
     fig, axes = plt.subplots(1, 2, figsize=(18, 8))
     for name, color in (("reference", "#bbbbbb"), ("query", "#c44e52")):
         m = (obs["dataset"] == name).to_numpy()
-        axes[0].scatter(um[m, 0], um[m, 1], s=1, c=color, label=name, linewidths=0, rasterized=True)
+        axes[0].scatter(um[m, 0], um[m, 1], s=size, c=color, label=name, linewidths=0, rasterized=True)
     axes[0].legend(markerscale=8)
     axes[0].set_title("Reference vs query (mixing)")
     labels = obs["label"].to_numpy()
-    axes[1].scatter(um[:, 0], um[:, 1], s=1, c=[colors.get(l, "k") for l in labels], linewidths=0, rasterized=True)
+    axes[1].scatter(um[:, 0], um[:, 1], s=size, c=[colors.get(l, "k") for l in labels], linewidths=0, rasterized=True)
     axes[1].set_title("Reference labels / query predictions")
     _legend(axes[1], colors, labels)
     for ax in axes:
