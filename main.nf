@@ -194,7 +194,7 @@ workflow {
         ch_model = channel.value(model_dir)
     } else {
         FETCH_MODEL(params.model_name)
-        ch_model = FETCH_MODEL.out.model_dir.first()
+        ch_model = FETCH_MODEL.out.model_dir   // already a value channel: every input is a value
     }
 
     // ---- Clean the reference and the queries ---------------------------------------------------
@@ -213,7 +213,7 @@ workflow {
         params.max_cells_per_label,
         params.seed
     )
-    ch_ref_prepped = PREP_REFERENCE.out.prepped.first()   // [ref_h5ad, ref_genes]
+    ch_ref_prepped = PREP_REFERENCE.out.prepped   // [ref_h5ad, ref_genes]; a value channel
 
     PREP_QUERY(
         ch_samples,
@@ -251,7 +251,7 @@ workflow {
         ch_model,
         params.species,
         params.embed_batch_size,
-        params.max_tokens,
+        params.max_tokens ?: 0,   // a val input cannot be null
         params.embed_num_workers,
         params.flash_attention,
         params.use_gpu
@@ -261,7 +261,7 @@ workflow {
         ch_model,
         params.species,
         params.embed_batch_size,
-        params.max_tokens,
+        params.max_tokens ?: 0,   // a val input cannot be null
         params.embed_num_workers,
         params.flash_attention,
         params.use_gpu

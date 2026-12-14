@@ -24,7 +24,7 @@ env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository_owner }}/scconcept
   # The -cuda image is built only on manual dispatch until a real GPU run has passed (README,
-  # "Verification"). Then set this to 'true' so it builds on push/tag like the CPU image.
+  # "Container images"). Then set this to 'true' so it builds on push/tag like the CPU image.
   CUDA_ON_PUSH: 'false'
 
 jobs:

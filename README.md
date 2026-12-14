@@ -237,12 +237,15 @@ that, set `CUDA_ON_PUSH: 'true'` in the workflow. The GHCR packages must be publ
 ## Testing
 
 ```bash
+nextflow lint main.nf nextflow.config modules/*/main.nf conf/test.config
 python bin/make_test_data.py --outdir assets/test   # once; downloads PBMC3k via scanpy
+nextflow run . -profile test -stub-run              # wiring only, no containers
 nextflow run . -profile test,docker                 # CPU, a few minutes
 nextflow run . -profile test,docker --panel_mode matched
-nextflow run . -profile test -stub-run              # wiring only, no containers
-nextflow lint main.nf nextflow.config modules/*/main.nf conf/test.config
 ```
+
+`-stub-run` reads no data, but the samplesheet and the files it lists must exist. Before the
+fixtures are built, any empty placeholder files will do, passed with `--input` and `--reference`.
 
 - **Fixtures.** The test fixtures are synthetic panels cut from PBMC3k:
   - two "Xenium-like" samples sharing a 300-gene panel with Ensembl IDs and fake `NegControlProbe_`

@@ -11,9 +11,17 @@ Layout and conventions mirror the sibling `../scArches` pipeline.
 
 ## Running and testing
 
-There is no local execution environment on the development machine. Code changes are verified by
-reading, and the user runs the commands in the README's "Testing" section on their own machine or
-cluster.
+The development machine has Nextflow 26.04 (strict v2 parser) but no Python data stack or container
+runs. `nextflow lint` and `-stub-run` work locally; the default JDK (27) is too new, so prefix them
+with `JAVA_HOME="$(brew --prefix openjdk@25)/libexec/openjdk.jdk/Contents/Home"` and unset
+`JAVA_CMD`. Real runs are done by the user, following the README's "Testing" section.
+
+Nextflow pitfalls already hit (lint does not catch them; `-stub-run` does):
+- A `publishDir` path that mentions an input (`meta.id`) must be a closure, `path: { ... }`. A plain
+  string is evaluated when the module loads.
+- A `val` input cannot be null: pass `params.x ?: <default>` for params that default to null.
+- `process.container` in `nextflow.config` must not be a closure reading params: it is evaluated at
+  session start, before script params exist.
 
 ## Architecture
 
@@ -72,7 +80,7 @@ The scConcept authors' reproducibility repo is `theislab/scConcept_rep`; see
 `src/scconcept_rep/celltype/{01_benchmark.py, celltype_pred.py}`, `utils/pytorch_mlp.py` and
 `atlas_mapping/mapping.ipynb`. In their benchmarks:
 - **Linear probe** (the main classifier): AdamW, lr 0.005, weight decay 0.01, dropout 0.1 (both
-  doubled with fewer than 5000 training cells), batch 256, early stopping on val macro-F1 every 300
+  doubled with fewer than 5000 training cells or embeddings wider than 1024), batch 256, early stopping on val macro-F1 every 300
   steps (patience 5, min_delta 0.003).
 - **kNN:** k = 10, uniform.
 - **Rare labels:** min 50 cells per label.

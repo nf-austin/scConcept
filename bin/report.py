@@ -62,7 +62,11 @@ def page_spatial(pdf, adata, colors, title, rng):
 
     fig, ax = plt.subplots(figsize=(11, 9))
     conf = adata.obs["scconcept_confidence"].to_numpy()
-    sc_ = ax.scatter(xy[idx, 0], xy[idx, 1], c=conf[idx], s=size, cmap="viridis", vmin=0, vmax=1, linewidths=0, rasterized=True)
+    # Unassigned cells have NaN confidence. scatter() skips non-finite values unless plotnonfinite
+    # is set, and then draws them in the colormap's "bad" colour, which is transparent by default.
+    cmap = plt.get_cmap("viridis").with_extremes(bad=colors["Unassigned"])
+    sc_ = ax.scatter(xy[idx, 0], xy[idx, 1], c=conf[idx], s=size, cmap=cmap, vmin=0, vmax=1,
+                     plotnonfinite=True, linewidths=0, rasterized=True)
     ax.set_aspect("equal")
     ax.invert_yaxis()
     ax.set_title(f"{title}: prediction confidence (grey = unassigned)")

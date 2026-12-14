@@ -35,7 +35,7 @@ process FIT_CLASSIFIER {
 
 process TRANSFER_LABELS {
     tag "${meta.id}"
-    publishDir "${params.outdir}/${meta.id}", mode: 'copy'
+    publishDir path: { "${params.outdir}/${meta.id}" }, mode: 'copy'
 
     conda "${moduleDir}/environment.yml"
 

@@ -1,6 +1,6 @@
 process SAMPLE_REPORT {
     tag "${meta.id}"
-    publishDir "${params.outdir}/${meta.id}", mode: 'copy'
+    publishDir path: { "${params.outdir}/${meta.id}" }, mode: 'copy'
 
     conda "${moduleDir}/environment.yml"
 
